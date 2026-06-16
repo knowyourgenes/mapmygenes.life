@@ -455,6 +455,38 @@ const raw: Array<Omit<SeedRead, "slug" | "publishedAt" | "readTimeMinutes" | "fe
     doThisToday:
       "Write down three health facts about each parent and grandparent you can recall or ask about. Keep the list. Update it. Share it with a sibling.",
   },
+
+  // Week 5
+  {
+    week: 5,
+    themeSlug: "sleep",
+    title: "Why do I wake up at 3am almost every night?",
+    shortAnswer:
+      "Waking at 3am most nights is rarely random and almost never a sign that something is seriously wrong - for many people it is a normal feature of how sleep is built, worsened by a few everyday habits and shaped at the edges by body-clock genes like PER3.",
+    body: [
+      "Waking at 3am most nights is rarely random, and it is almost never a sign that something is seriously wrong with you. For a lot of people it is a normal feature of how human sleep is built, made worse by a few everyday habits, and shaped at the edges by your own body-clock genes. The good news, and the reason this is worth five minutes today, is that it is one of the most fixable sleep complaints there is.",
+      "First, the reassuring part.",
+      "Human sleep naturally comes in cycles through the night, and there is a soft surfacing point in the early hours where you drift up close to waking. Briefly waking at that point is completely normal, and most people roll over and forget it ever happened. The problem is not the waking itself. The problem is being unable to fall back asleep, because that is the moment your mind switches on, the clock-watching starts, and a normal blip turns into an hour of frustration. Understanding that the wake-up is normal takes a surprising amount of pressure off, and that alone helps you fall back asleep faster.",
+      "Where your genes come in.",
+      "Your natural body clock, your chronotype, is influenced by genes including PER3. This is the gene that helps set whether you are wired to be a natural early riser or a natural night owl. Here is how it connects to your 3am problem. Night owls who are forced onto an early schedule often go to bed before their body is chemically ready for sleep. They fall asleep eventually, but they sleep lightly in the back half of the night and surface around 3am, wide awake, at the exact point when a better-matched schedule would have kept them under. In other words, the 3am wake is sometimes your genetics quietly objecting to a sleep schedule that was never really yours to begin with.",
+      "This matters because it reframes the problem. If you are a night owl living on an early-bird timetable, no amount of willpower at 3am fixes the underlying mismatch. The fix is upstream, in the schedule and the light, not in the moment of waking.",
+      "The usual culprits stacked on top.",
+      "A few everyday things reliably manufacture a 3am wake, and most people are doing at least one of them. Alcohol in the evening helps you fall asleep faster, then fragments the second half of the night as it wears off; this is one of the most common hidden causes of early-hours waking, and people rarely connect the two. A blood-sugar dip following a late, heavy, carb-loaded dinner can nudge the body awake in the early hours. Caffeine too late in the day, especially if you are a slow caffeine metaboliser, keeps your system mildly activated long after you think the coffee has worn off. Stress and an overactive mind turn the early-hours waking into the precise moment your brain decides to rehearse tomorrow's to-do list and replay yesterday's mistakes.",
+      "The frustrating thing is how these stack. A night owl on an early schedule who also has a glass of wine and a late dinner has essentially built a machine for waking at 3am.",
+      "When to take it seriously.",
+      "If a 3am wake comes alongside breathing pauses, loud snoring, gasping or choking, or relentless daytime exhaustion no matter how long you spend in bed, that is worth a doctor's attention, because it can point to something like sleep apnoea rather than a simple body-clock mismatch. That pattern is medical, not behavioural, and it deserves a proper look.",
+      "The body has its own rules for the night. Most 3am waking is your sleep working exactly as designed, with a couple of habits and your own genetic clock deciding whether you drift back under or lie there counting the minutes.",
+      "Quick questions.",
+      "Is waking at 3am a sign of anxiety? It can coincide with a busy mind, but it is just as often alcohol, a schedule mismatch, or normal sleep cycling. Fix the habits first.",
+      "Should I get up if I can't sleep? If you are wide awake and frustrated after a while, a quiet, dark, screen-free activity can help. Bright light and phones make it worse.",
+      "Can my chronotype really cause this? Yes. A night owl on an early schedule often sleeps lightly in the back half of the night, which is exactly when 3am waking tends to happen.",
+      "Does a late dinner matter? It can. A late, heavy, carb-heavy meal can trigger a blood-sugar dip in the early hours that nudges you awake.",
+      "Written for South Asian biology · Free, ad-free, curated for accuracy.",
+    ],
+    genesInPlay: ["PER3"],
+    doThisToday:
+      "Tonight, move your last alcoholic or caffeinated drink much earlier than usual. If you wake at 3am, do not reach for your phone - light and scrolling tell your brain it is morning. Stay in the dark, keep still, breathe slowly, and let the next sleep cycle pull you back under. If you suspect you are a night owl on an early alarm, gradually shift your whole schedule and get bright morning light.",
+  },
 ];
 
 export const reads: SeedRead[] = raw.map((r, i) => ({
@@ -468,6 +500,6 @@ export const reads: SeedRead[] = raw.map((r, i) => ({
   doThisToday: r.doThisToday,
   readTimeMinutes: 5,
   publishedAt: dateFor(r.week, dayIndex(r.themeSlug)),
-  // Feature the most recent Monday-Move read by default.
-  featured: i === 15, // Week 4 · Move
+  // Feature the newest read (last in the list) so the latest content leads.
+  featured: i === raw.length - 1, // newest seeded read, pinned on top
 }));
