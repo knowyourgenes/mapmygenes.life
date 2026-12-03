@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import ReadView from "../../../components/readView";
 import { getReadBySlug, getReadSlugs } from "../../../sanity/fetch";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export async function generateStaticParams() {
   const slugs = await getReadSlugs();
