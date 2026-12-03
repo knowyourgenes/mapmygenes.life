@@ -2,7 +2,7 @@ import Homepage from "../components/homepage";
 import { getHomepageData } from "../sanity/fetch";
 import { selectTodayRead, selectWeekReads } from "../lib/selectToday";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export default async function Page() {
   const { homepage, themes, reads, chips } = await getHomepageData();

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import LibraryFromUrl from "../../components/libraryFromUrl";
 import LibraryView from "../../components/libraryView";
-import { getHomepageData, getReadsByTheme, getThemes } from "../../sanity/fetch";
+import { getHomepageData } from "../../sanity/fetch";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "The library · mapmygenes.life",
@@ -10,16 +12,14 @@ export const metadata: Metadata = {
     "Every read, organised by the rhythm of your week. Each one is self-contained, shareable, and written for South Asian biology.",
 };
 
-export default async function LibraryPage(props: PageProps<"/library">) {
-  const sp = await props.searchParams;
-  const themeRaw = sp.theme;
-  const activeThemeSlug = Array.isArray(themeRaw) ? themeRaw[0] : themeRaw || null;
-
-  if (activeThemeSlug) {
-    const [reads, themes] = await Promise.all([getReadsByTheme(activeThemeSlug), getThemes()]);
-    return <LibraryView reads={reads} themes={themes} activeThemeSlug={activeThemeSlug} />;
-  }
-
+// No searchParams here: reading them would render this page on every request.
+// ?theme= is read and applied in the browser by LibraryFromUrl instead.
+export default async function LibraryPage() {
   const { reads, themes } = await getHomepageData();
-  return <LibraryView reads={reads} themes={themes} activeThemeSlug={null} />;
+
+  return (
+    <Suspense fallback={<LibraryView reads={reads} themes={themes} activeThemeSlug={null} />}>
+      <LibraryFromUrl reads={reads} themes={themes} />
+    </Suspense>
+  );
 }
