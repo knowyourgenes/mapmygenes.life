@@ -1,14 +1,7 @@
 import type { DailyReadSummary, Theme } from "../sanity/fetch";
 
-const WEEKDAY_LABELS = [
-  "Sunday",
-  "Monday",
-  "Tuesday",
-  "Wednesday",
-  "Thursday",
-  "Friday",
-  "Saturday",
-];
+// The audience for this site is in India; all "today" decisions use IST.
+export const SITE_TIME_ZONE = "Asia/Kolkata";
 
 /**
  * Pick the read that should appear as "today's read":
@@ -23,9 +16,17 @@ export function selectTodayRead(
   themes: Theme[],
   now: Date = new Date(),
 ): { read: DailyReadSummary | null; weekdayLabel: string; longDate: string } {
-  const weekdayIdx = now.getDay();
-  const weekdayLabel = WEEKDAY_LABELS[weekdayIdx] ?? "Today";
+  // This runs on the server during ISR, where the clock is UTC. Using
+  // now.getDay() meant that between 18:30 and 23:59 IST - when UTC is still
+  // on the previous day - Indian readers were shown yesterday's theme and
+  // yesterday's date. Resolve the weekday and date in the audience's zone.
+  const weekdayLabel =
+    new Intl.DateTimeFormat("en-GB", {
+      timeZone: SITE_TIME_ZONE,
+      weekday: "long",
+    }).format(now) || "Today";
   const longDate = now.toLocaleDateString("en-GB", {
+    timeZone: SITE_TIME_ZONE,
     day: "numeric",
     month: "long",
   });

@@ -25,6 +25,7 @@ const dmMono = DM_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://mapmygenes.life"),
   title: "mapmygenes.life - the daily morning read",
   description:
     "Daily, plain-language wellness reads grounded in your genes. Five minutes. One fact. One thing to do about it. Written for South Asian biology.",
